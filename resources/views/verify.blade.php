@@ -11,9 +11,7 @@
             <textarea name="code" rows="4" dir="ltr"
                       class="mt-1 w-full rounded-md border border-rule bg-white px-3 py-2 font-mono text-xs">{{ $code }}</textarea>
         </label>
-        <button type="submit" class="rounded-md bg-palm px-6 py-2 font-semibold text-white hover:opacity-90">
-            {{ __('decode') }}
-        </button>
+        <button type="submit" class="btn btn-primary">{{ __('decode') }}</button>
     </form>
 
     @if ($invalid)

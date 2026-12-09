@@ -51,4 +51,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(\App\Models\Invoice::class);
     }
+        public function customers(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Models\Customer::class);
+    }
 }

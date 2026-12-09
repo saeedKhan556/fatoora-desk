@@ -37,9 +37,7 @@
                    class="mt-1 w-full rounded-md border border-rule px-3 py-2">
         </label>
 
-        <button type="submit" class="w-full rounded-md bg-palm px-6 py-3 font-semibold text-white hover:opacity-90">
-            {{ __('register') }}
-        </button>
+        <button type="submit" class="btn btn-primary btn-lg w-full">{{ __('register') }}</button>
     </form>
 
     <p class="mt-4 text-sm text-center">

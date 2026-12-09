@@ -42,8 +42,7 @@
             </div>
         </div>
 
-        <a href="{{ route('invoices.create') }}"
-           class="mt-6 inline-block rounded-md bg-palm px-6 py-3 font-semibold text-white hover:opacity-90">
+        <a href="{{ route('invoices.create') }}" class="btn btn-primary btn-lg mt-6">
             {{ __('create_invoice') }}
         </a>
     </div>

@@ -24,9 +24,7 @@
             <input type="checkbox" name="remember" value="1"> {{ __('remember_me') }}
         </label>
 
-        <button type="submit" class="w-full rounded-md bg-palm px-6 py-3 font-semibold text-white hover:opacity-90">
-            {{ __('login') }}
-        </button>
+        <button type="submit" class="btn btn-primary btn-lg w-full">{{ __('login') }}</button>
     </form>
 
     <p class="mt-4 text-sm text-center">

@@ -7,8 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Invoice extends Model
 {
     protected $fillable = [
-        'seller_name', 'vat_number', 'buyer_name', 'items',
+        'customer_id', 'seller_name', 'vat_number', 'buyer_name', 'buyer_vat', 'items',
         'subtotal', 'vat_amount', 'total', 'issued_at',
+        'status', 'paid_at',
     ];
 
     protected function casts(): array
@@ -16,6 +17,7 @@ class Invoice extends Model
         return [
             'items' => 'array',
             'issued_at' => 'datetime',
+            'paid_at' => 'datetime',
         ];
     }
 
@@ -23,7 +25,8 @@ class Invoice extends Model
     {
         return 'INV-' . str_pad($this->id, 6, '0', STR_PAD_LEFT);
     }
-        public function getTotalInWordsAttribute(): string
+
+    public function getTotalInWordsAttribute(): string
     {
         return \App\Services\ArabicMoney::sar($this->total);
     }

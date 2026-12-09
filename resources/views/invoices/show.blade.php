@@ -8,6 +8,9 @@
             <div>
                 <h1 class="text-2xl font-bold">{{ __('invoice') }}</h1>
                 <p class="text-sm text-ink/70 mt-1">{{ $invoice->number }}</p>
+                <p class="mt-2 inline-block rounded-full border px-3 py-0.5 text-xs font-semibold {{ $invoice->status === 'paid' ? 'border-palm text-palm' : 'border-henna text-henna' }}">
+                    {{ $invoice->status === 'paid' ? __('paid') : __('unpaid') }}
+                </p>
                 <p class="text-sm text-ink/70">
                     {{ __('issued_at') }}: {{ $invoice->issued_at->timezone('Asia/Riyadh')->format('Y-m-d H:i') }}
                 </p>
@@ -26,6 +29,9 @@
                 <div>
                     <p class="text-ink/70">{{ __('buyer_name') }}</p>
                     <p class="font-semibold">{{ $invoice->buyer_name }}</p>
+                    @if ($invoice->buyer_vat)
+                        <p class="text-ink/70">{{ __('vat_number') }}: {{ $invoice->buyer_vat }}</p>
+                    @endif
                 </div>
             @endif
         </div>
@@ -60,17 +66,50 @@
                 <dt>{{ __('total') }}</dt><dd>{{ number_format($invoice->total, 2) }} {{ __('sar') }}</dd>
             </div>
         </dl>
-                <p class="mt-4 text-sm">
+
+        <p class="mt-4 text-sm">
             <span class="text-ink/70">{{ __('amount_in_words') }}:</span>
             <span dir="rtl" class="font-medium">{{ $invoice->total_in_words }}</span>
         </p>
     </div>
 
+    {{-- Buttons: every form below is separate and closed. Never put one form inside another. --}}
+    <div class="mt-6 flex flex-wrap gap-3 print:hidden">
 
-    <div class="mt-6 flex gap-3 print:hidden">
-        <button onclick="window.print()" class="rounded-md bg-palm px-5 py-2 font-semibold text-white hover:opacity-90">{{ __('print') }}</button>
-        <a href="{{ route('invoices.create') }}" class="rounded-md border border-rule bg-white px-5 py-2 font-semibold">{{ __('new_invoice') }}</a>
-                <a href="{{ route('verify', ['code' => $qr]) }}" class="rounded-md border border-rule bg-white px-5 py-2 font-semibold">{{ __('verify_qr') }}</a>
+        <button type="button" onclick="window.print()" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            {{ __('print') }}
+        </button>
+
+        <a href="{{ route('invoices.create') }}" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            {{ __('new_invoice') }}
+        </a>
+
+        <a href="{{ route('verify', ['code' => $qr]) }}" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+            {{ __('verify_qr') }}
+        </a>
+
+        @if ($invoice->status !== 'paid')
+            <form method="POST" action="{{ route('invoices.paid', $invoice) }}">
+                @csrf
+                <button type="submit" class="btn btn-outline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                    {{ __('mark_paid') }}
+                </button>
+            </form>
+        @endif
+
+        <form method="POST" action="{{ route('invoices.destroy', $invoice) }}"
+              onsubmit="return confirm({{ Js::from(__('confirm_delete')) }})">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="btn btn-danger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                {{ __('delete') }}
+            </button>
+        </form>
     </div>
 </div>
 @endsection
